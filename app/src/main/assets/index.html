@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOLFE // SYSTEM BREACH</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;800&family=Cormorant+Garamond:wght@500;600&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020403;color:#b8ffc8;
+ font-family:'Share Tech Mono',monospace;overflow:hidden;
+}
+#screen{
+ min-height:100vh;padding:25px 7%;display:flex;
+ flex-direction:column;justify-content:center;
+ position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at center,#102018 0%,#030806 65%,#000 100%);
+}
+#screen:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,255,100,.035) 4px);
+}
+.top{display:flex;justify-content:space-between;color:#5cff8c;font-size:11px;letter-spacing:3px}
+.logo{font:800 27px Orbitron;letter-spacing:6px;color:#eaffef}
+#status{color:#ff3434;font-size:12px;letter-spacing:4px;margin-top:55px}
+h1{font:800 clamp(30px,7vw,68px) Orbitron;color:#ff2929;margin:12px 0;text-shadow:0 0 20px #ff000080}
+#subtitle{color:#9bffb1;letter-spacing:2px;font-size:13px}
+.bar{height:5px;background:#17241b;margin:25px 0;max-width:650px}
+#fill{height:100%;width:0;background:#ff2828;box-shadow:0 0 15px red;transition:width .3s}
+#logs{height:230px;max-width:720px;overflow:hidden;font-size:13px;line-height:2}
+.log{animation:appear .3s ease}
+.red{color:#ff4141}.green{color:#61ff91}.yellow{color:#d9ff51}
+@keyframes appear{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+#warning{color:#ff3434;font:600 12px Orbitron;letter-spacing:3px;margin-top:20px}
+#ending{
+ display:none;position:fixed;inset:0;z-index:5;
+ background:radial-gradient(ellipse at center,#25204c,#090817 65%,#020208);
+ align-items:center;justify-content:center;text-align:center;
+ padding:25px;overflow:hidden;
+}
+#ending.show{display:flex;animation:fade 2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.moon{
+ position:absolute;top:9%;right:15%;width:85px;height:85px;
+ border-radius:50%;background:#fff8dc;
+ box-shadow:0 0 35px #fff7c7,0 0 100px #b4aaff;
+}
+.stars{position:absolute;inset:0;background-image:
+ radial-gradient(2px 2px at 10% 20%,white 99%,transparent),
+ radial-gradient(2px 2px at 70% 30%,white 99%,transparent),
+ radial-gradient(1px 1px at 40% 70%,white 99%,transparent),
+ radial-gradient(2px 2px at 85% 80%,white 99%,transparent),
+ radial-gradient(1px 1px at 20% 85%,white 99%,transparent),
+ radial-gradient(2px 2px at 55% 12%,white 99%,transparent);
+ background-size:250px 220px;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.message{position:relative;z-index:2;max-width:650px}
+.message small{color:#d2c5ff;letter-spacing:6px;font:12px Orbitron}
+.message h2{font:600 clamp(38px,8vw,70px) 'Cormorant Garamond';color:#fff;margin:22px 0;text-shadow:0 0 25px #bca7ff}
+.message p{color:#e4dcff;font:18px 'Cormorant Garamond';letter-spacing:1px}
+.heart{font-size:35px;margin-top:20px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.disclaimer{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;color:#718075;letter-spacing:2px}
+@media(max-width:600px){#screen{padding:20px 6%}#logs{font-size:11px;height:240px}.top{font-size:9px}}
+</style>
+</head>
+<body>
+<div id="screen">
+ <div class="top"><span class="logo">WOLFE</span><span>SECURITY PROTOCOL // 09</span></div>
+ <div id="status">● CRITICAL SYSTEM ALERT</div>
+ <h1 id="headline">SYSTEM BREACH</h1>
+ <div id="subtitle">UNAUTHORIZED ACTIVITY DETECTED</div>
+ <div class="bar"><div id="fill"></div></div>
+ <div id="logs"></div>
+ <div id="warning">THREAT LEVEL: UNKNOWN</div>
+ <div class="disclaimer">CINEMATIC SIMULATION • NO DEVICE ACCESS</div>
+</div>
+
+<div id="ending">
+ <div class="stars"></div><div class="moon"></div>
+ <div class="message">
+  <small>WOLFE // FINAL MESSAGE</small>
+  <h2>Salome...</h2>
+  <p>I APPRECIATE YOU SO MUCH.<br>YOU'RE SO SPECIAL.</p>
+  <div class="heart">💜</div>
+  <p>Some people are simply worth appreciating.</p>
+ </div>
+ <div class="disclaimer">JUST A LITTLE SURPRISE • YOU ARE SAFE 💜</div>
+</div>
+
+<script>
+const entries=[
+ ["[00:00:01] Initializing encrypted connection...", "green"],
+ ["[00:00:03] Unknown signal detected.", "yellow"],
+ ["[00:00:05] SECURITY WALL: BREACHED", "red"],
+ ["[00:00:07] Scanning digital environment...", "green"],
+ ["[00:00:09] MALWARE SIGNATURE: SIMULATED ALERT", "red"],
+ ["[00:00:11] SPYWARE TRACE: SIMULATED DETECTION", "red"],
+ ["[00:00:13] AUDIO RECORDING: SIMULATION ONLY", "yellow"],
+ ["[00:00:15] CAMERA STATUS: NO ACCESS", "green"],
+ ["[00:00:17] DATA INTEGRITY: UNKNOWN", "yellow"],
+ ["[00:00:19] SYSTEM STATUS: COMPROMISED (SIMULATED)", "red"],
+ ["[00:00:21] ENCRYPTION PROTOCOL: ACTIVATED", "red"],
+ ["[00:00:23] TOXIC SIGNAL DETECTED // CONTAINMENT", "yellow"],
+ ["[00:00:25] SECURITY OVERRIDE: REJECTED", "red"],
+ ["[00:00:27] FINAL PROTOCOL INITIATED...", "green"],
+ ["[00:00:29] DECRYPTING FINAL MESSAGE...", "yellow"]
+];
+
+const logs=document.getElementById("logs");
+const fill=document.getElementById("fill");
+const warning=document.getElementById("warning");
+const headline=document.getElementById("headline");
+const subtitle=document.getElementById("subtitle");
+
+let i=0;
+function run(){
+ if(i<entries.length){
+  const line=document.createElement("div");
+  line.className="log "+entries[i][1];
+  line.textContent="> "+entries[i][0];
+  logs.appendChild(line);
+  logs.scrollTop=logs.scrollHeight;
+  fill.style.width=((i+1)/entries.length*100)+"%";
+  warning.textContent=i<5?"THREAT LEVEL: ELEVATED":
+   i<11?"THREAT LEVEL: CRITICAL":"FINAL PROTOCOL: ACTIVE";
+  i++;
+  setTimeout(run,1250);
+ }else{
+  headline.textContent="ACCESS GRANTED";
+  subtitle.textContent="WAIT... THIS WAS NEVER ABOUT A HACK.";
+  warning.textContent="SURPRISE MESSAGE UNLOCKED";
+  setTimeout(()=>{
+   document.getElementById("ending").classList.add("show");
+  },2500);
+ }
+}
+setTimeout(run,1200);
+</script>
+</body>
+</html>
