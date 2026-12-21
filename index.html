@@ -1,120 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOLFE // Special Alert</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08040b">
+<title>WOLFE | A Special Message</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
 *{box-sizing:border-box}
-body{
- margin:0;background:#050000;color:#ff3030;
- font-family:monospace;text-align:center;
- overflow:hidden;
-}
-#screen{padding:22px}
-h1{font-size:27px;text-shadow:0 0 18px red}
-.blink{animation:blink .5s infinite}
-@keyframes blink{50%{opacity:.2}}
-.alert{
- border:1px solid red;background:#250000;
- padding:12px;margin:12px 0;
- box-shadow:0 0 15px red;
-}
-#logs{
- height:230px;overflow:hidden;text-align:left;
- border:1px solid red;padding:12px;
- font-size:12px;background:#080000;
-}
-#progress{height:12px;background:#400000;margin:20px 0}
-#bar{height:100%;width:0;background:red;box-shadow:0 0 15px red}
-#final{
- display:none;position:fixed;inset:0;
- background:radial-gradient(circle at top,#222052,#090719 65%,#020208);
- color:white;overflow:auto;
- align-items:center;justify-content:center;
- flex-direction:column;padding:25px;
-}
-#final h1{color:#ffb8df;text-shadow:0 0 20px #ff4bba}
-#final p{font-family:Georgia,serif;font-size:21px;line-height:1.7}
-.star{position:fixed;color:white;animation:twinkle 1.5s infinite alternate}
-@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
-.moon{font-size:65px;filter:drop-shadow(0 0 20px #fff4b0)}
-.heart{font-size:48px;animation:beat .8s infinite}
-@keyframes beat{50%{transform:scale(1.3)}}
+body{margin:0;background:#050205;color:white;font-family:Orbitron,monospace;overflow:hidden}
+#intro{min-height:100svh;padding:25px 18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#300608,#080205 70%)}
+.panel{width:min(650px,100%);border:1px solid #a52635;background:#100509e8;padding:25px;border-radius:12px;box-shadow:0 0 50px #ff102b30}
+.logo{text-align:center;font-size:clamp(30px,8vw,48px);font-weight:800;letter-spacing:10px;color:#fff;text-shadow:0 0 20px red}
+.tag{text-align:center;font-size:9px;letter-spacing:5px;color:#ff6778;margin:10px}
+.warning{text-align:center;color:#ff354d;border:1px solid #ff253e;padding:12px;margin:25px 0;letter-spacing:3px;animation:flash .7s infinite}
+@keyframes flash{50%{background:#610713;color:white}}
+h2{text-align:center;font-size:14px;letter-spacing:3px}
+#bar{height:7px;background:#310914;margin:25px 0;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ff102d,#ffae75);box-shadow:0 0 20px red}
+#percent{text-align:center;font-size:13px;color:#ff9a9e}
+#logs{height:175px;overflow:hidden;border-top:1px solid #4d1926;padding:14px 4px;color:#ff777f;font-size:10px;line-height:2}
+#logs p{margin:0}
+.note{text-align:center;color:#8d6670;font-size:9px;letter-spacing:2px;margin-top:18px}
+#ending{display:none;position:fixed;inset:0;overflow:auto;text-align:center;background:radial-gradient(ellipse at 50% 38%,#39264e 0%,#171025 42%,#080610 100%);padding:25px;align-items:center;justify-content:center;flex-direction:column}
+#stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;color:white;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+.moon{font-size:clamp(65px,15vw,110px);filter:drop-shadow(0 0 30px #fff0b5);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.line{width:75px;height:1px;background:#e7c7ee;margin:20px auto}
+.heart{font-size:35px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.finaltitle{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,10vw,70px);font-weight:500;color:#ffe2fa;margin:12px 0;text-shadow:0 0 25px #db9fe7}
+.message{font-family:'Cormorant Garamond',serif;font-size:clamp(23px,6vw,34px);line-height:1.6;color:#fff0f8;max-width:520px}
+.small{font-family:Georgia,serif;color:#d5b9dd;font-style:italic;font-size:16px;margin-top:20px}
+button{background:transparent;color:#ffe6fa;border:1px solid #c69acb;padding:12px 25px;margin-top:25px;border-radius:30px;font-family:inherit;letter-spacing:2px}
 </style>
 </head>
 <body>
-<div id="screen">
-<h1 class="blink">⚠ WOLFE SECURITY ⚠</h1>
-<div class="alert">CRITICAL WARNING: SIMULATED SYSTEM ALERT</div>
-<p id="status">INITIALIZING EMERGENCY SCAN...</p>
-<div id="progress"><div id="bar"></div></div>
-<p id="percent">0%</p>
+<section id="intro">
+<div class="panel">
+<div class="logo">WOLFE</div>
+<div class="tag">BEYOND THE ORDINARY</div>
+<div class="warning">⚠ CRITICAL SIMULATION ⚠</div>
+<h2 id="status">INITIALIZING SECURITY SEQUENCE</h2>
+<div id="bar"><div id="fill"></div></div>
+<div id="percent">0%</div>
 <div id="logs"></div>
-<p>🔥 FIREWALL DEFENCE ACTIVATED 🔥</p>
+<div class="note">VISUAL DEMONSTRATION · NO DEVICE ACCESS</div>
 </div>
+</section>
 
-<div id="final">
+<section id="ending">
+<div id="stars"></div>
 <div class="moon">🌙</div>
-<div class="heart">❤️</div>
-<h1>WAIT... SALOME</h1>
-<p>
-I APPRECIATE YOU SO MUCH.<br><br>
-YOU'RE SO SPECIAL. ❤️<br><br>
-Even the stars shine a little brighter
-when someone special is around. ✨
-</p>
-<div class="heart">🥹❤️</div>
-<p style="font-size:13px;color:#c5bde8">
-A little reminder that you matter.
-</p>
+<div class="heart">♡</div>
+<div class="line"></div>
+<div class="finaltitle">Salome</div>
+<div class="message">
+I APPRECIATE YOU SO MUCH.<br>
+YOU'RE SO SPECIAL. ❤️
 </div>
+<div class="line"></div>
+<div class="small">Some people make the world a little more beautiful just by being in it. ✨</div>
+<div class="heart" style="margin-top:25px">❤️</div>
+</section>
 
 <script>
-const warnings=[
-"WARNING: UNUSUAL ACTIVITY DETECTED",
-"CRITICAL ALERT: SIMULATED SECURITY BREACH",
-"TOXIC SIGNAL DETECTED",
-"EMERGENCY FIREWALL ACTIVATED",
-"WARNING: UNKNOWN DIGITAL ENERGY",
-"MULTIPLE ALERTS GENERATED",
-"SIMULATING SYSTEM OVERLOAD",
-"RED ALERT: SECURITY LEVEL MAXIMUM",
+const messages=[
+"INITIALIZING VISUAL SECURITY SYSTEM...",
+"WARNING: UNUSUAL DIGITAL ACTIVITY",
+"CRITICAL ALERT: MULTIPLE SIGNALS DETECTED",
+"TOXICITY LEVEL: SIMULATED MAXIMUM",
+"FIREWALL DEFENCE ACTIVATED",
+"RED ALERT: EMERGENCY PROTOCOL",
+"SCANNING FICTIONAL SYSTEM ENTRIES",
 "WARNING: TOO MUCH DRAMA DETECTED",
-"INITIATING FINAL SCAN",
-"CHECKING HEART PROTECTION SYSTEM",
-"LOVE SIGNAL DETECTED",
-"FINAL REPORT PREPARING..."
+"SECURITY STATUS: UNDER SIMULATION",
+"ANALYZING UNKNOWN SIGNALS...",
+"FINAL SEQUENCE INITIATED...",
+"ONE LAST THING..."
 ];
 let n=0,i=0;
-let log=document.getElementById("logs");
-let timer=setInterval(()=>{
- n+=2;
- document.getElementById("bar").style.width=n+"%";
- document.getElementById("percent").textContent=n+"%";
- document.getElementById("status").textContent=
- "SCANNING... "+n+"%";
- if(i<warnings.length){
- let p=document.createElement("p");
- p.textContent=">> "+warnings[i++];
- log.appendChild(p);
- log.scrollTop=log.scrollHeight;
- }
- if(n>=100){
- clearInterval(timer);
- document.getElementById("screen").style.display="none";
- let f=document.getElementById("final");
- f.style.display="flex";
- for(let j=0;j<45;j++){
- let s=document.createElement("span");
- s.className="star";
- s.textContent="✦";
- s.style.left=Math.random()*100+"%";
- s.style.top=Math.random()*100+"%";
- s.style.animationDelay=Math.random()*2+"s";
- f.appendChild(s);
- }
- }
-},400);
+const logs=document.getElementById('logs');
+const timer=setInterval(()=>{
+n=Math.min(100,n+1);
+document.getElementById('fill').style.width=n+'%';
+document.getElementById('percent').textContent=n+'%';
+if(i<messages.length && n>i*8){
+const p=document.createElement('p');
+p.textContent='› '+messages[i++];
+logs.appendChild(p);
+logs.scrollTop=logs.scrollHeight;
+}
+if(n===100){
+clearInterval(timer);
+setTimeout(()=>{
+document.getElementById('intro').style.display='none';
+document.getElementById('ending').style.display='flex';
+const stars=document.getElementById('stars');
+for(let j=0;j<90;j++){
+const s=document.createElement('span');
+s.className='star';
+s.textContent='✦';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.fontSize=(6+Math.random()*13)+'px';
+s.style.animationDelay=Math.random()*3+'s';
+stars.appendChild(s);
+}
+},1300);
+}
+},85);
 </script>
 </body>
 </html>
